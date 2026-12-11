@@ -16,6 +16,14 @@ NEXT_STEPS = {
 }
 
 
+MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\`|[]<>&*_#"} | {"\n": " ", "\r": " "})
+
+
+def escape_md(value: object) -> str:
+    """Escape log-derived text so it cannot inject Markdown or HTML into reports."""
+    return str(value).translate(MD_SPECIAL)
+
+
 def score_findings(findings: list[dict]) -> int:
     """Return a normalized 0-100 risk score."""
     if not findings:
@@ -136,7 +144,7 @@ def build_markdown_report(summary: dict, findings: list[dict]) -> str:
                 "",
                 f"- Severity: `{finding['severity']}`",
                 f"- Type: `{kind}`",
-                f"- Evidence: `{finding['evidence']}`",
+                f"- Evidence: {escape_md(finding['evidence'])}",
                 f"- Recommended next step: {NEXT_STEPS.get(kind, 'Review this request with the original web log context.')}",
                 "",
             ]

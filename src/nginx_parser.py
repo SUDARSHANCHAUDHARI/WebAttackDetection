@@ -28,12 +28,16 @@ def parse_nginx_log(text: str) -> list[dict]:
         match = NGINX_RE.match(line)
         if not match:
             continue
+        try:
+            epoch = timestamp_to_epoch(match.group("timestamp"))
+        except ValueError:
+            continue  # malformed timestamp: skip the line rather than abort the whole run
         path = match.group("path")
         events.append(
             {
                 "ip": match.group("ip"),
                 "timestamp": match.group("timestamp"),
-                "timestamp_epoch": timestamp_to_epoch(match.group("timestamp")),
+                "timestamp_epoch": epoch,
                 "method": match.group("method"),
                 "path": path,
                 "decoded_path": unquote_plus(path).lower(),
