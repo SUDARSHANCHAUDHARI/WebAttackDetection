@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "webattackdetection"
-version = "1.0.0"
+version = "1.0.2"
 description = "Web log detection lab for SQL injection, XSS, suspicious user agents, and risk summaries"
 readme = "README.md"
 license = { file = "LICENSE" }
