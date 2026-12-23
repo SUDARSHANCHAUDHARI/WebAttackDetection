@@ -44,6 +44,9 @@ def main() -> None:
     parser.add_argument("--log", type=Path, default=Path("data/nginx-web-attacks.log"))
     parser.add_argument("--out-dir", type=Path, default=Path("reports"))
     args = parser.parse_args()
+    for path in [args.log]:
+        if path.is_dir() or not path.exists():
+            parser.error(f"input file not found: {path}")
     summary = analyze(args.log, args.out_dir)
     print(f"Analyzed {summary['requests']} requests")
     print(f"Generated {summary['findings']} finding(s)")
